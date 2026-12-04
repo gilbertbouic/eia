@@ -5,7 +5,7 @@
    edit SITES below in ONE place and copy the file everywhere (see sync.sh notes in the PR).
 
    Usage (static pages), right after <body> (after any skip link):
-     <script src="/mkweli-menu.js?v=2" data-current="tenders"></script>
+     <script src="/mkweli-menu.js?v=3" data-current="tenders"></script>
    Usage (React / Next pages): render <div data-mkweli-menu data-current="pfw"></div>
      and load the script afterInteractive.
    Optional attributes: data-current (site id), data-theme (light | dark | auto), data-align (left | right),
@@ -21,7 +21,7 @@
 
   var SITES = [
     { id: "hub", en: "Mkweli home", fr: "Accueil Mkweli", href: "https://mkweli.tech/", fr_href: "https://mkweli.tech/accueil.html" },
-    { id: "services", en: "Services", fr: "Services", href: "https://mkweli.tech/services/", fr_href: "https://mkweli.tech/services/fr/" },
+    { id: "services", en: "Services", fr: "Services", href: "https://mkweli.tech/services/" },
     { sep: true },
     { id: "tenders", en: "Tenders", fr: "Marchés publics", href: "https://tenders.mkweli.tech/" },
     { id: "pfw", en: "Public Funds Watch", fr: "Fonds publics", href: "https://pfw.mkweli.tech/" },
