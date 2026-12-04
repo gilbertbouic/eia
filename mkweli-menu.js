@@ -5,7 +5,7 @@
    edit SITES below in ONE place and copy the file everywhere (see sync.sh notes in the PR).
 
    Usage (static pages), right after <body> (after any skip link):
-     <script src="/mkweli-menu.js?v=1" data-current="tenders"></script>
+     <script src="/mkweli-menu.js?v=2" data-current="tenders"></script>
    Usage (React / Next pages): render <div data-mkweli-menu data-current="pfw"></div>
      and load the script afterInteractive.
    Optional attributes: data-current (site id), data-theme (light | dark | auto), data-align (left | right),
@@ -21,6 +21,7 @@
 
   var SITES = [
     { id: "hub", en: "Mkweli home", fr: "Accueil Mkweli", href: "https://mkweli.tech/", fr_href: "https://mkweli.tech/accueil.html" },
+    { id: "services", en: "Services", fr: "Services", href: "https://mkweli.tech/services/", fr_href: "https://mkweli.tech/services/fr/" },
     { sep: true },
     { id: "tenders", en: "Tenders", fr: "Marchés publics", href: "https://tenders.mkweli.tech/" },
     { id: "pfw", en: "Public Funds Watch", fr: "Fonds publics", href: "https://pfw.mkweli.tech/" },
@@ -32,12 +33,9 @@
     { id: "water", en: "Water", fr: "Eau", href: "https://water.mkweli.tech/" },
     { sep: true },
     { id: "integrity", en: "Integrity", fr: "Intégrité", href: "https://integrity.mkweli.tech/" },
-    { id: "payroll", en: "Payroll", fr: "Paie", href: "https://payroll.mkweli.tech/", fr_href: "https://payroll.mkweli.tech/fr/" },
-    { id: "compliance-ai", en: "Compliance AI", fr: "IA de conformité", href: "https://mkweli.tech/compliance-ai/" },
     { id: "lorlamer", en: "Lor Lamer", fr: "Lor Lamer", href: "https://mkweli.tech/lorlamer/" },
-    { sep: true },
     { id: "aml", en: "AML app", fr: "Application AML", href: "https://aml.mkweli.tech/", fr_href: "https://aml.mkweli.tech/fr.html" },
-    { id: "lakazagri", en: "LakazAgri", fr: "LakazAgri", href: "https://lakazagri.mkweli.tech/", fr_href: "https://lakazagri.mkweli.tech/fr.html" }
+    { id: "liziepep", en: "Lizié Pep", fr: "Lizié Pep", href: "https://liziepep.org/", blank: true }
   ];
 
   var T = {
@@ -154,6 +152,7 @@
       var li = el("li", s.sep ? "mk-sep" : "");
       if (s.sep) { li.setAttribute("aria-hidden", "true"); ul.appendChild(li); return; }
       var a = el("a", "", { href: s.href, "data-site": s.id });
+      if (s.blank) { a.setAttribute("target", "_blank"); a.setAttribute("rel", "noopener noreferrer"); }
       if (s.id === cfg.current) a.setAttribute("aria-current", "page");
       a.appendChild(el("span", "mk-name"));
       li.appendChild(a); ul.appendChild(li); anchors.push({ a: a, s: s });
