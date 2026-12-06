@@ -34,8 +34,7 @@
     { sep: true },
     { id: "integrity", en: "Integrity", fr: "Intégrité", href: "https://integrity.mkweli.tech/" },
     { id: "lorlamer", en: "Lor Lamer", fr: "Lor Lamer", href: "https://mkweli.tech/lorlamer/" },
-    { id: "aml", en: "AML app", fr: "Application AML", href: "https://aml.mkweli.tech/", fr_href: "https://aml.mkweli.tech/fr.html" },
-    { id: "liziepep", en: "Lizié Pep", fr: "Lizié Pep", href: "https://liziepep.org/", blank: true }
+    { id: "aml", en: "AML app", fr: "Application AML", href: "https://aml.mkweli.tech/", fr_href: "https://aml.mkweli.tech/fr.html" }
   ];
 
   var T = {
