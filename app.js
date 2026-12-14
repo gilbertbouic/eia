@@ -392,5 +392,7 @@ function syncFooterDate() {
   if (!el || !/^\d{4}-\d{2}-\d{2}$/.test(data.updated || "")) return;
   const fr = state.lang === "fr";
   const d = new Date(data.updated + "T12:00:00").toLocaleDateString(fr ? "fr-MU" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
-  el.textContent = (fr ? "Compilé " : "Compiled ") + d;
+  el.textContent = (fr ? "Compilé le " : "Compiled ") + d + ".";
+  const disc = document.querySelector("[data-disc-text]");
+  if (disc) disc.textContent = fr ? disc.dataset.fr : disc.dataset.en;
 }
