@@ -34,7 +34,7 @@ const copy = {
     brand: "Environmental impact assessments",
     kicker: "Mauritius · Environment Act 2024",
     title: "Licences, refusals and public inspections",
-    lead: "Environmental impact assessments and preliminary environmental reports, from the public inspection to the Minister’s licence or refusal. Every row links to the notice.",
+    lead: "EIA and PER notices in Mauritius, from public inspection to licence or refusal. Every row links to its notice.",
     search: "Search a project, a company, a village",
     all: "All", eia: "EIA", per: "PER", approved: "Approved", rejected: "Rejected", closed: "Window closed",
     districts: "Districts", any: "Any district",
@@ -62,7 +62,7 @@ const copy = {
     brand: "Évaluations d’impact environnemental",
     kicker: "Maurice · Environment Act 2024",
     title: "Licences, refus et inspections publiques",
-    lead: "Évaluations d’impact sur l’environnement et rapports environnementaux préliminaires, de l’inspection publique à la licence ou au refus du ministre. Chaque ligne renvoie à l’avis.",
+    lead: "Avis EIA et PER à Maurice, de l’inspection publique à la licence ou au refus. Chaque ligne renvoie à son avis.",
     search: "Chercher un projet, une société, un village",
     all: "Tout", eia: "EIA", per: "PER", approved: "Approuvé", rejected: "Rejeté", closed: "Délai clos",
     districts: "Districts", any: "Tous les districts",
@@ -184,6 +184,7 @@ function choose(id, scroll) {
 
 function draw() {
   const t = copy[state.lang];
+  syncFooterDate();
   document.documentElement.lang = state.lang === "fr" ? "fr" : "en";
   const list = shown();
   if (list.length && !list.some((r) => r.id === state.selected)) {
@@ -384,3 +385,14 @@ document.addEventListener("keydown", (e) => {
 if (!records.some((r) => r.id === state.selected)) state.selected = records[0].id;
 else if (location.hash.replace("#", "") === state.selected) state.frame = "notice";
 draw();
+
+// Footer "Compiled" date follows data.json "updated", so it cannot drift from the data.
+function syncFooterDate() {
+  const el = document.querySelector("[data-compiled-date]");
+  if (!el || !/^\d{4}-\d{2}-\d{2}$/.test(data.updated || "")) return;
+  const fr = state.lang === "fr";
+  const d = new Date(data.updated + "T12:00:00").toLocaleDateString(fr ? "fr-MU" : "en-GB", { day: "numeric", month: "short", year: "numeric" });
+  el.textContent = (fr ? "Compilé le " : "Compiled ") + d + ".";
+  const disc = document.querySelector("[data-disc-text]");
+  if (disc) disc.textContent = fr ? disc.dataset.fr : disc.dataset.en;
+}
